@@ -12,7 +12,7 @@ try {
   mkdirSync("test-results", { recursive: true });
   execFileSync("swiftc", ["-O", "tests/safari/webkit.swift", "-o", "test-results/webkit"], { stdio: ["ignore", "ignore", "pipe"] });
   for (const s of used) for (let i = 0; ; i++) { if (await fetch(s.url).then((r) => r.ok, () => false)) break; if (i > 100) throw new Error(`${s.command} didn't start`); await new Promise((r) => setTimeout(r, 200)); }
-  const { sampleBook } = await import("../support/sample"), today = new Date().toLocaleDateString("sv");
+  const { sampleBook } = await import("../../src/demo/sample"), today = new Date().toLocaleDateString("sv");
   // Computer and phone sizes, each through both backends, each with its own spreadsheet.
   for (const [name, port, id, w, h] of [["computer, local backend", 3100, 0, 1440, 900], ["phone, local backend", 3101, 1, 390, 844], ["computer, Apps Script file", 3110, 10, 1440, 900], ["phone, Apps Script file", 3111, 11, 390, 844]] as const) {
     await fetch(`${new URL(all[0].url).origin}/test/test-spreadsheet-${id}`, { method: "PUT", body: JSON.stringify(sampleBook(today)) });

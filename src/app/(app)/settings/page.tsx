@@ -38,7 +38,7 @@ export default function SettingsPage() {
       <section className="card p-5"><h2 className="font-semibold">Activity history</h2><p className="mt-1 text-sm text-muted">Every change made in the app, with the account that made it, the time, and the values before and after.</p>
         {history ? <div className="mt-3 max-h-[32rem] overflow-y-auto pr-2" tabIndex={0} role="region" aria-label="Activity history"><ActivityLog employeeId="" /></div> : <Button className="mt-4" onClick={() => setHistory(true)}>View activity history</Button>}
       </section>
-      <section className="card p-5"><h2 className="font-semibold">Your data</h2><p className="mt-1 text-sm text-muted">{db.sync.state === "demo" ? "This is the sample-data version, saved only on this computer." : "Everything is saved in your Google spreadsheet."} The export holds employees, tasks and comments, so keep it somewhere private.</p>
+      <section className="card p-5"><h2 className="font-semibold">Your data</h2><p className="mt-1 text-sm text-muted">{db.sync.state === "demo" ? "This is the sample-data version, saved only in this browser." : "Everything is saved in your Google spreadsheet."} The export holds employees, tasks and comments, so keep it somewhere private.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button onClick={backup}><Download />Download a copy</Button>
         </div>

@@ -13,8 +13,8 @@ export const Mark = ({ className }: { className?: string }) => (
 );
 
 const TINTS = ["bg-[#dbe7fd] text-[#17479f]", "bg-[#ffe7c2] text-[#7a4a00]", "bg-[#d5f2e1] text-[#0b5f37]", "bg-[#e6e0fb] text-[#4a34a0]", "bg-[#fbdfe3] text-[#97243a]", "bg-[#d3eff5] text-[#0d5868]"];
-/** Drawn portraits for the fictional sample people: background, skin, hair, clothes, long hair, beard. Left out of the published site. */
-const FACES: Record<string, [string, string, string, string, boolean, boolean]> = process.env.NEXT_PUBLIC_GOOGLE_STAND_IN ? {
+/** Drawn portraits for the fictional sample people: background, skin, hair, clothes, long hair, beard. Left out of the live site. */
+const FACES: Record<string, [string, string, string, string, boolean, boolean]> = process.env.NEXT_PUBLIC_GOOGLE_STAND_IN || process.env.NEXT_PUBLIC_DEMO ? {
   "Arjun Mehta": ["#f9c873", "#c98e62", "#2b2320", "#24407c", false, true], "Maya Okafor": ["#ffb55c", "#8a5638", "#1f1713", "#e4573d", true, false],
   "Daniel Reyes": ["#a9c9f5", "#d9a27b", "#3a2618", "#2d5a9e", false, false], "Lena Hoffmann": ["#a5dcbd", "#f3c9a8", "#c58a3d", "#6b4fa3", true, false],
   "Sofia Lindqvist": ["#9cc7ee", "#f5d0b3", "#6b3f22", "#e27a5f", true, false], "Noah Tremblay": ["#d5c8f3", "#eebd98", "#7a4b28", "#2f7d6b", false, true],

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as D from "@/lib/domain";
 import { buildReport, toCsv } from "@/lib/reports";
-import { samplePayload } from "../support/sample";
+import { samplePayload } from "../../src/demo/sample";
 import type { DB, Task } from "@/lib/types";
 
 const today = "2026-12-22", dec = { year: 2026, month: 11, basis: "due" as const };

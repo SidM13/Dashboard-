@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dateSerial, findLayout, parseBook, readDate, readDelivery, SheetError, TABS, type RawBook, type RawTab } from "../../backend/core/book";
 import * as R from "../../backend/core/rules";
-import { sampleBook, type Cell, type Tab } from "../support/sample";
+import { sampleBook, type Cell, type Tab } from "../../src/demo/sample";
 
 const today = "2026-12-22", now = new Date(`${today}T12:00:00Z`), OWNER = { email: "arjun@demo.test", name: "Arjun Mehta", timeZone: "UTC" };
 const show = (n: number) => new Date(Date.UTC(1899, 11, 30) + n * 864e5).toISOString().slice(0, 10);

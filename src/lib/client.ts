@@ -3,7 +3,7 @@ import type { Answers, Code, Result, Workspace as Loaded } from "../../backend/c
 
 export type Workspace = Loaded;
 /** Public addresses, fixed when the site is built. Neither is a secret. */
-export const SITE = { api: process.env.NEXT_PUBLIC_API_URL ?? "", clientId: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "", base: process.env.NEXT_PUBLIC_BASE_PATH ?? "", standIn: process.env.NEXT_PUBLIC_GOOGLE_STAND_IN ?? "" };
+export const SITE = { api: process.env.NEXT_PUBLIC_API_URL ?? "", clientId: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "", base: process.env.NEXT_PUBLIC_BASE_PATH ?? "", standIn: process.env.NEXT_PUBLIC_GOOGLE_STAND_IN ?? "", /** The public demo: sample data in the visitor's own browser, with no backend. */ demo: process.env.NEXT_PUBLIC_DEMO === "yes" };
 
 // The signed session stays in this browser until it runs out or the person signs out. The backend checks it on every request.
 export const SESSION = "nex3-session";
@@ -27,7 +27,7 @@ export function signOut() {
   const body = JSON.stringify({ action: "signOut", session: session.get(), args: [], requestId: "" });
   session.clear(); notes.set("ended", "");
   // `keepalive` lets the request finish while the page changes.
-  void fetch(SITE.api, { method: "POST", body, headers: { "content-type": "text/plain;charset=utf-8" }, credentials: "omit", keepalive: true }).catch(() => {});
+  if (!SITE.demo) void fetch(SITE.api, { method: "POST", body, headers: { "content-type": "text/plain;charset=utf-8" }, credentials: "omit", keepalive: true }).catch(() => {});
   leave("/login/");
 }
 export function refused(email: string) { session.clear(); notes.set("refused", email); leave("/no-access/"); }
@@ -40,7 +40,7 @@ const OFFLINE = "Can't reach the server. Check your connection and try again.";
 export async function ask<K extends keyof Answers>(action: K, ...args: unknown[]): Promise<Answers[K]> {
   // Plain text keeps this a simple request, which is the only kind Apps Script accepts from another site.
   const body = JSON.stringify({ action, session: session.get(), args, requestId: crypto.randomUUID() });
-  const post = async () => (await fetch(SITE.api, { method: "POST", body, headers: { "content-type": "text/plain;charset=utf-8" }, cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(60_000) })).json() as Promise<Result<Answers[K]>>;
+  const post = async () => process.env.NEXT_PUBLIC_DEMO === "yes" ? (await (await import("@/demo/backend")).answer(body)) as Result<Answers[K]> : (await fetch(SITE.api, { method: "POST", body, headers: { "content-type": "text/plain;charset=utf-8" }, cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(60_000) })).json() as Promise<Result<Answers[K]>>;
   let r: Result<Answers[K]>;
   // Trying again is safe: the backend recognises a request it has already saved by its ID.
   try { r = await post().catch(post); } catch { throw new Refused(OFFLINE); }

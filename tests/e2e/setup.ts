@@ -1,5 +1,5 @@
 import { expect, test as base, type Browser, type Page } from "@playwright/test";
-import { sampleBook, type Cell, type Tab } from "../support/sample";
+import { sampleBook, type Cell, type Tab } from "../../src/demo/sample";
 
 export interface Doc { title: string; tabs: Tab[]; shared?: "none" | "read" | "write"; drop?: "before" | "after"; writes?: number }
 const now = new Date();

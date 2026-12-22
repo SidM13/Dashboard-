@@ -3,6 +3,7 @@ import { Archive, Bell, CalendarCheck, ChartNoAxesColumn, Check, ChevronDown, Fi
 import Link from "@/components/ui/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { SITE } from "@/lib/client";
 import { fmtDateTime } from "@/lib/dates";
 import { notificationsFor } from "@/lib/domain";
 import { StoreProvider, useStore, type FailedProps } from "@/lib/store";
@@ -23,6 +24,9 @@ const NAV = [
   { href: "/reports", label: "Reports", icon: FileText, admin: true },
   { href: "/settings", label: "Settings", icon: Cog, admin: true },
 ];
+
+/** Puts the demo's sample data back as it was. */
+async function startAgain() { if (process.env.NEXT_PUBLIC_DEMO === "yes") { (await import("@/demo/backend")).startAgain(); location.reload(); } }
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
@@ -83,7 +87,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         )}
         <main id="main" inert={drawer} tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none sm:p-6 lg:p-8">
           <div className="mx-auto max-w-[1440px]">
-            {db.sync.state === "demo" && <p className="mb-4 rounded-xl border bg-brand-soft px-4 py-2.5 text-sm"><strong className="font-semibold">Demonstration data.</strong> These people and tasks are fictional, and nothing here reaches your spreadsheet.</p>}
+            {db.sync.state === "demo" && <p className="mb-4 rounded-xl border bg-brand-soft px-4 py-2.5 text-sm"><strong className="font-semibold">Demonstration data.</strong> These people and tasks are fictional, and nothing here reaches {SITE.demo ? <>a real spreadsheet. Your changes stay in this browser. <button className="font-medium text-brand-ink underline underline-offset-2" onClick={() => { void startAgain(); }}>Start over</button></> : "your spreadsheet."}</p>}
             {offline && <p role="status" className="mb-4 rounded-xl border bg-warn-soft px-4 py-2.5 text-sm text-warn-ink">Connection lost. You may be seeing older information; it will refresh by itself.</p>}
             {page?.admin && !isAdmin ? <div className="card"><Empty title="This page is for managers"><Link className="font-medium text-brand-ink underline" href="/">Go to your dashboard</Link></Empty></div> : children}
           </div>

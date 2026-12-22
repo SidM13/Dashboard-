@@ -1,6 +1,6 @@
 # Final test report
 
-22 December 2026. The site is not published. Write tests used sample data and a copy of the spreadsheet, never the original.
+22 December 2026. Only the demo, with made-up data and no backend, is published. Write tests used sample data and a copy of the spreadsheet, never the original.
 
 **Readiness: 80 out of 100.** The code is ready. The live backend and real Google sign-in still have to be tested, and the site should not be published before they are.
 
@@ -71,10 +71,10 @@ Production build, with sample data and a backend on the same computer.
 |---|---|
 | Build for `/Dashboard-/`, files, page addresses, 404 page | Passed |
 | Files kept out of the repository by `.gitignore` | Passed |
-| Workflow: checks on every push, publishes only by hand | Reviewed, not run yet |
+| Workflow: checks on every push, then publishes | See the Actions tab |
 | Site address added to the Google sign-in settings | Done, not tested yet |
 | `API_URL` and `GOOGLE_CLIENT_ID` repository variables | Not set |
-| Pages turned on | Not done |
+| Pages turned on | Done |
 
 ## Left to do by hand
 1. In Apps Script, run `setup` and allow the two permissions.

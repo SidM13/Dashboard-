@@ -1,7 +1,7 @@
 /** Fictional sample data, dated around "today" so the prototype always has live, late and past work. */
-import { addDays, lastDay, makeDate, parseDate } from "../../src/lib/dates";
+import { addDays, lastDay, makeDate, parseDate } from "../lib/dates";
 import { PROTECTED, TABS, dateSerial, type TabKey } from "../../backend/core/book";
-import type { Comment, Priority, Status, Task } from "../../src/lib/types";
+import type { Comment, Priority, Status, Task } from "../lib/types";
 
 type T = [title: string, category: string, description: string];
 interface Person { id: string; name: string; title: string; department: string; access: "admin" | "employee"; done: number; open: Status[]; late: number; pool: T[] }

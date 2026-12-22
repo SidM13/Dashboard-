@@ -24,7 +24,8 @@ for (const f of files) {
   if (/(^|\/)(\.env(?!\.example$)|secrets\/|\.demo-data|google\.json)/.test(f)) found.push(`${f} must not be in the repository`);
   if (f !== "package-lock.json" && existsSync(path.join(root, f)) && statSync(path.join(root, f)).isFile()) check(path.join(root, f), EVERYWHERE);
 }
-const built = existsSync(site) ? walk(site) : [];
-for (const f of built) check(f, [...EVERYWHERE.filter(([w]) => w !== "an email address"), ...IN_SITE]);
+// The public demo is made of sample people and runs the backend code on them, so only the live site is held to the last list.
+const built = existsSync(site) ? walk(site) : [], demo = process.env.NEXT_PUBLIC_DEMO === "yes";
+for (const f of built) check(f, [...EVERYWHERE.filter(([w]) => w !== "an email address"), ...(demo ? [] : IN_SITE)]);
 if (found.length) { console.error(`Private or unwanted content found:\n${found.map((x) => `  ${x}`).join("\n")}`); process.exit(1); }
 console.log(`Checked ${files.length} repository files and ${built.length} built files. Nothing private found.`);

@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath,
   // Always defined, so the sample sign-in and sample people are left out of a normal build altogether.
-  env: { NEXT_PUBLIC_GOOGLE_STAND_IN: process.env.NEXT_PUBLIC_GOOGLE_STAND_IN ?? "" },
+  env: { NEXT_PUBLIC_GOOGLE_STAND_IN: process.env.NEXT_PUBLIC_GOOGLE_STAND_IN ?? "", NEXT_PUBLIC_DEMO: process.env.NEXT_PUBLIC_DEMO === "yes" ? "yes" : "" },
   images: { unoptimized: true },
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",

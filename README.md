@@ -2,7 +2,9 @@
 
 A dashboard for assigning work and seeing every employee's progress at a glance. Managers see the whole team; employees see and update their own tasks. Google Sheets is the only database, so the team's spreadsheet stays the source of truth.
 
-**Website:** https://sidm13.github.io/Dashboard-/ (approved Google accounts only)
+**Live demo:** https://sidm13.github.io/Dashboard-/
+
+The demo needs no account. Its people and tasks are made up, and it runs entirely in your browser: it isn't connected to Google Sheets, and changes stay on your device. Choose Arjun Mehta to see what a manager sees, or anyone else to see what an employee sees.
 
 ## Key features
 - A card for each employee, with progress, status and tasks, that opens a detailed window
@@ -79,7 +81,7 @@ After changing the code, use Deploy, Manage deployments, Edit, **New version**, 
 ### 2. The website, on GitHub Pages
 1. In the repository, open Settings, Pages, and set Source to **GitHub Actions**.
 2. In Settings, Secrets and variables, Actions, **Variables**, add `API_URL` (the `/exec` address) and `GOOGLE_CLIENT_ID`. Both are public values. Never put a password or key there.
-3. Push to `main`. GitHub runs every check, then publishes if they pass. Until `API_URL` is set it only runs the checks. To publish again without a change, open Actions, "Check and publish the site", **Run workflow**.
+3. Push to `main`. GitHub runs every check, then publishes if they pass. Until `API_URL` is set it publishes the demo instead of the real site. To publish again without a change, open Actions, "Check and publish the site", **Run workflow**.
 
 The site's folder name comes from the repository's name, so `Dashboard-` is served at `/Dashboard-/`.
 
@@ -150,6 +152,7 @@ Google allows about 60 sheet reads a minute for the account that runs the backen
 ## For developers
 - `backend/core`: the whole backend, shared by both places it runs. `book.ts` turns the spreadsheet into tasks and people, `rules.ts` decides who may see and change what, `service.ts` makes one change at a time, `api.ts` is the only way in
 - `backend/apps-script`: the live version. `backend/local`: the same code on your computer
+- `src/demo`: the public demo, which runs the backend code in the browser on a pretend spreadsheet
 - `src`: the website. `src/lib/client.ts` is the only file that calls the backend
 - Tests use a stand-in for Google on this computer and never touch a real spreadsheet
-- `npm test` (rules and the built Apps Script file), `npm run test:e2e` (browser, needs Google Chrome), `npm run test:safari` (Safari's engine, only on a Mac with Xcode's command line tools), `npm run typecheck`, `npm run lint`, `npm run check:public`
+- `npm test` (rules and the built Apps Script file), `npm run test:e2e` (browser, needs Google Chrome), `NEXT_PUBLIC_DEMO=yes NEXT_PUBLIC_BASE_PATH=/Dashboard- npm run build` then `npm run test:demo` (the demo), `npm run test:safari` (Safari's engine, only on a Mac with Xcode's command line tools), `npm run typecheck`, `npm run lint`, `npm run check:public`

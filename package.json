@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "tsx scripts/build-test-site.mts && playwright test",
+    "test:demo": "playwright test --config playwright.demo.config.ts",
     "test:safari": "tsx scripts/build-test-site.mts && tsx tests/safari/run.mts"
   },
   "dependencies": {

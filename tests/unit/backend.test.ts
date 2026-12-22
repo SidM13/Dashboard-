@@ -7,7 +7,7 @@ import { TABS } from "../../backend/core/book";
 import { setupProblems } from "../../backend/core/config";
 import type { Call, Host, Reply } from "../../backend/core/host";
 import { seal, unseal } from "../../backend/core/session";
-import { sampleBook, type Tab } from "../support/sample";
+import { sampleBook, type Tab } from "../../src/demo/sample";
 
 const SECRET = "s".repeat(32), COPY = "https://docs.google.com/spreadsheets/d/some-copy-123/edit#gid=355974980";
 const settings: Record<string, string> = {};
