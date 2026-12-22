@@ -1,0 +1,62 @@
+name: Check and publish the site
+# Every push is checked. A push to main that passes is then published, once the two settings below exist.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check:public
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:e2e
+
+  publish:
+    needs: check
+    # Without the backend's address the site couldn't load anything, so nothing is published until it is set.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+    steps:
+      - name: Stop if a setting is missing
+        run: |
+          [[ "$NEXT_PUBLIC_API_URL" =~ ^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$ ]] || { echo "::error::Set the repository variable API_URL to the Apps Script address ending in /exec"; exit 1; }
+          [[ "$NEXT_PUBLIC_GOOGLE_CLIENT_ID" =~ \.apps\.googleusercontent\.com$ ]] || { echo "::error::Set the repository variable GOOGLE_CLIENT_ID"; exit 1; }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:public
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: out }
+      - id: deploy
+        uses: actions/deploy-pages@v5
